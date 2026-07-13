@@ -23,9 +23,9 @@
     line-height:1.45;
   }
   header{text-align:center; margin:4px 0 16px}
-  header h1{font-size:24px; margin:0; letter-spacing:.2px; font-weight:800;
+  header h1{font-size:26px; margin:0; letter-spacing:.2px; font-weight:800;
     background:linear-gradient(90deg,#ffffff 45%,#bda5ff); -webkit-background-clip:text; background-clip:text; color:transparent}
-  header p{margin:5px 0 0; color:var(--muted); font-size:12.5px}
+  header p{margin:5px 0 0; color:var(--muted); font-size:14px}
 
   .card{
     background:var(--card); border:1px solid var(--line);
@@ -33,34 +33,35 @@
     padding:16px 15px; margin-bottom:14px;
   }
   .tag{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-  .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
-    font-weight:700;font-size:14px;color:#fff}
+  .dot{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+    font-weight:700;font-size:15px;color:#fff}
   .dot.a{background:var(--brand)} .dot.b{background:var(--accent)}
-  .tag b{font-size:15px}
-  .tag span{color:var(--muted);font-size:12px;margin-left:auto}
+  .tag b{font-size:16.5px}
+  .tag span{color:var(--muted);font-size:13px;margin-left:auto}
 
   .seg{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:12px}
   .seg button{
     flex:1;border:0;background:transparent;color:var(--muted);
-    padding:9px 4px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;
+    padding:10px 4px;border-radius:9px;font-size:15.5px;font-weight:600;cursor:pointer;
     font-family:inherit;transition:.15s;
   }
   .seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
 
   .row{display:flex;gap:10px;margin-bottom:10px}
   .field{flex:1}
-  .field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:700}
+  .field label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px;font-weight:700}
   .field input{
-    width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
-    border-radius:11px;padding:12px 12px;font-size:17px;font-weight:600;
+    width:100%;border:1.5px solid var(--line);background:var(--bg);color:#ffffff;
+    border-radius:11px;padding:12px 12px;font-size:19px;font-weight:700;
     font-family:inherit;outline:none;transition:.15s;
   }
+  .field input::placeholder{color:#6b6488}
   .field input:focus{border-color:var(--brand);background:var(--card)}
 
   .unit{display:flex;gap:5px}
   .unit button{
     border:1.5px solid var(--line);background:var(--bg);color:var(--muted);
-    border-radius:10px;padding:0 13px;font-size:13px;font-weight:700;cursor:pointer;
+    border-radius:10px;padding:0 13px;font-size:14.5px;font-weight:700;cursor:pointer;
     font-family:inherit;min-width:52px;
   }
   .unit button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
@@ -68,7 +69,7 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
   .chips button{
     border:1px solid var(--line);background:var(--bg);color:var(--muted);
-    border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+    border-radius:20px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
   }
   .chips button:active{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
 
@@ -76,40 +77,41 @@
     display:flex;justify-content:space-between;align-items:baseline;
     background:var(--bg);border-radius:11px;padding:10px 12px;margin-bottom:12px;
   }
-  .area small{color:var(--muted);font-size:12.5px;font-weight:700}
-  .area b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
-  .area b i{font-style:normal;color:var(--muted);font-size:12px;font-weight:600;margin-left:3px}
+  .area small{color:var(--muted);font-size:14px;font-weight:700}
+  .area b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+  .area b i{font-style:normal;color:var(--muted);font-size:13px;font-weight:600;margin-left:3px}
 
-  .price label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:700}
+  .price label{display:block;font-size:14px;color:var(--muted);margin-bottom:5px;font-weight:700}
   .price .box{position:relative}
   .price .box::before{content:"฿";position:absolute;left:13px;top:50%;transform:translateY(-50%);
-    color:var(--muted);font-weight:700;font-size:16px}
+    color:var(--muted);font-weight:700;font-size:18px}
   .price input{
-    width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
-    border-radius:11px;padding:14px 12px 14px 32px;font-size:23px;font-weight:800;
+    width:100%;border:1.5px solid var(--line);background:var(--bg);color:#ffffff;
+    border-radius:11px;padding:14px 12px 14px 34px;font-size:25px;font-weight:800;
     font-family:inherit;outline:none;
   }
+  .price input::placeholder{color:#6b6488}
   .price input:focus{border-color:var(--brand);background:var(--card)}
   .card.src{border-color:var(--brand)}
   .card.src .price input{border-color:var(--brand);background:var(--brand-soft)}
-  .srcflag{font-size:11px;color:var(--brand);font-weight:700;margin-top:6px;height:14px}
+  .srcflag{font-size:12.5px;color:var(--brand);font-weight:700;margin-top:6px;height:16px}
 
   .mid{display:flex;align-items:center;gap:12px;margin:-4px 2px 10px;padding:0 4px}
   .midinfo{flex:1;display:flex;flex-direction:column;gap:7px}
   .rate{flex:1}
-  .rate small{color:var(--muted);font-size:11.5px;font-weight:600;display:block}
-  .rate b{font-size:15px;font-variant-numeric:tabular-nums}
+  .rate small{color:var(--muted);font-size:13px;font-weight:600;display:block}
+  .rate b{font-size:16.5px;font-variant-numeric:tabular-nums}
   .swap{
     border:1.5px solid var(--line);background:var(--card);color:var(--ink);
     width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:var(--shadow);
   }
   .swap:active{transform:rotate(180deg);transition:.2s}
 
-  .note{color:var(--muted);font-size:11.5px;text-align:center;margin-top:14px;line-height:1.6}
+  .note{color:var(--muted);font-size:13px;text-align:center;margin-top:14px;line-height:1.6}
   .hidden{display:none!important}
-  .eq{display:flex;align-items:flex-end;padding-bottom:13px;color:var(--muted);font-weight:800;font-size:18px}
+  .eq{display:flex;align-items:flex-end;padding-bottom:13px;color:var(--muted);font-weight:800;font-size:20px}
   .dot.c{background:var(--warn);color:#0d0b16}
-  .conv .field input{font-size:20px}
+  .conv .field input{font-size:22px}
 </style>
 </head>
 <body>
