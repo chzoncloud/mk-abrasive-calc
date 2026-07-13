@@ -133,7 +133,7 @@
     <div class="row">
       <div class="field"><label>เส้นผ่านศูนย์กลาง</label><input type="number" inputmode="decimal" data-d="A" placeholder="0"></div>
       <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
-        <div class="unit" data-u="A"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+        <div class="unit" data-u="A"><button data-un="in">นิ้ว</button><button data-un="mm" class="on">มม</button></div>
       </div>
     </div>
   </div>
@@ -143,7 +143,7 @@
       <div class="field"><label>กว้าง</label><input type="number" inputmode="decimal" data-w="A" placeholder="0"></div>
       <div class="field"><label>ยาว</label><input type="number" inputmode="decimal" data-l="A" placeholder="0"></div>
       <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
-        <div class="unit" data-ur="A"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+        <div class="unit" data-ur="A"><button data-un="in">นิ้ว</button><button data-un="mm" class="on">มม</button></div>
       </div>
     </div>
   </div>
@@ -179,7 +179,7 @@
     <div class="row">
       <div class="field"><label>เส้นผ่านศูนย์กลาง</label><input type="number" inputmode="decimal" data-d="B" placeholder="0"></div>
       <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
-        <div class="unit" data-u="B"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+        <div class="unit" data-u="B"><button data-un="in">นิ้ว</button><button data-un="mm" class="on">มม</button></div>
       </div>
     </div>
   </div>
@@ -189,7 +189,7 @@
       <div class="field"><label>กว้าง</label><input type="number" inputmode="decimal" data-w="B" placeholder="0"></div>
       <div class="field"><label>ยาว</label><input type="number" inputmode="decimal" data-l="B" placeholder="0"></div>
       <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
-        <div class="unit" data-ur="B"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+        <div class="unit" data-ur="B"><button data-un="in">นิ้ว</button><button data-un="mm" class="on">มม</button></div>
       </div>
     </div>
   </div>
@@ -211,8 +211,8 @@
 <script>
 const MM_PER_IN = 25.4;
 const state = {
-  A:{shape:'circle', unit:'in', unitR:'in', d:'', w:'', l:'', price:''},
-  B:{shape:'circle', unit:'in', unitR:'in', d:'', w:'', l:'', price:''},
+  A:{shape:'circle', unit:'mm', unitR:'mm', d:'', w:'', l:'', price:''},
+  B:{shape:'circle', unit:'mm', unitR:'mm', d:'', w:'', l:'', price:''},
   src:'A'
 };
 const $ = (s,el=document)=>el.querySelector(s);
@@ -272,16 +272,16 @@ function recalc(){
   });
 }
 
-// preset disc sizes (inch)
-const PRESETS = [4,5,6,7];
+// preset disc sizes (mm — หน่วยหลัก)
+const PRESETS = [125,150,180,225];
 ['A','B'].forEach(side=>{
   const wrap = $(`[data-chips="${side}"]`);
   PRESETS.forEach(p=>{
     const b=document.createElement('button');
-    b.textContent = p+'"';
-    b.onclick=()=>{ state[side].unit='in'; state[side].d=String(p);
+    b.textContent = p;
+    b.onclick=()=>{ state[side].unit='mm'; state[side].d=String(p);
       $(`[data-d="${side}"]`).value=p;
-      $$(`[data-u="${side}"] button`).forEach(x=>x.classList.toggle('on',x.dataset.un==='in'));
+      $$(`[data-u="${side}"] button`).forEach(x=>x.classList.toggle('on',x.dataset.un==='mm'));
       recalc();
     };
     wrap.appendChild(b);
