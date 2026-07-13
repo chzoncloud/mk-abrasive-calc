@@ -106,6 +106,9 @@
 
   .note{color:var(--muted);font-size:11.5px;text-align:center;margin-top:14px;line-height:1.6}
   .hidden{display:none!important}
+  .eq{display:flex;align-items:flex-end;padding-bottom:13px;color:var(--muted);font-weight:800;font-size:18px}
+  .dot.c{background:var(--warn);color:#0d0b16}
+  .conv .field input{font-size:20px}
 </style>
 </head>
 <body>
@@ -113,6 +116,16 @@
   <h1>เครื่องแปลง พื้นที่ · ราคา</h1>
   <p>วงกลม ↔ สี่เหลี่ยม · นิ้ว ↔ มม · คิดราคาตามพื้นที่</p>
 </header>
+
+<!-- QUICK UNIT CONVERTER -->
+<div class="card conv">
+  <div class="tag"><div class="dot c">↔</div><b>แปลงหน่วย</b><span>นิ้ว ↔ มม (คิดเร็ว ไม่แตะช่องล่าง)</span></div>
+  <div class="row">
+    <div class="field"><label>นิ้ว</label><input type="number" inputmode="decimal" id="cvIn" placeholder="0"></div>
+    <div class="eq">=</div>
+    <div class="field"><label>มม</label><input type="number" inputmode="decimal" id="cvMm" placeholder="0"></div>
+  </div>
+</div>
 
 <!-- CARD A -->
 <div class="card src" id="cardA">
@@ -327,6 +340,12 @@ $$('[data-ur]').forEach(u=>{
 
 // swap source
 $('#swapBtn').onclick=()=>{ state.src = state.src==='A'?'B':'A'; recalc(); };
+
+// standalone unit converter (นิ้ว <-> มม) — ไม่ยุ่งกับการ์ด A/B
+const cvIn=$('#cvIn'), cvMm=$('#cvMm');
+const round=(n,dp)=> (Math.round(n*10**dp)/10**dp).toString();
+cvIn.addEventListener('input',()=>{ const v=parseFloat(cvIn.value); cvMm.value=isFinite(v)?round(v*MM_PER_IN,2):''; });
+cvMm.addEventListener('input',()=>{ const v=parseFloat(cvMm.value); cvIn.value=isFinite(v)?round(v/MM_PER_IN,3):''; });
 
 recalc();
 </script>
