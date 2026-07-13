@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b57d0">
+<title>MK Converter — พื้นที่ · ราคา</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --brand:#0b57d0; --brand-soft:#e8f0fe;
+    --accent:#0d9488; --accent-soft:#d5f5f0; --warn:#b45309;
+    --shadow:0 1px 3px rgba(15,23,42,.08),0 8px 24px rgba(15,23,42,.06);
+    --r:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b1220; --card:#131c2e; --ink:#e8eefb; --muted:#93a2bd;
+      --line:#243149; --brand:#5b9dff; --brand-soft:#182642;
+      --accent:#2dd4bf; --accent-soft:#0f2b2a; --warn:#fbbf24;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Sarabun",sans-serif;
+    background:var(--bg); color:var(--ink);
+    padding:16px 14px 40px; max-width:520px; margin:0 auto;
+    line-height:1.45;
+  }
+  header{text-align:center; margin:4px 0 16px}
+  header h1{font-size:24px; margin:0; letter-spacing:.2px; font-weight:800}
+  header p{margin:5px 0 0; color:var(--muted); font-size:12.5px}
+
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--r); box-shadow:var(--shadow);
+    padding:16px 15px; margin-bottom:14px;
+  }
+  .tag{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .dot{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    font-weight:700;font-size:14px;color:#fff}
+  .dot.a{background:var(--brand)} .dot.b{background:var(--accent)}
+  .tag b{font-size:15px}
+  .tag span{color:var(--muted);font-size:12px;margin-left:auto}
+
+  .seg{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:12px}
+  .seg button{
+    flex:1;border:0;background:transparent;color:var(--muted);
+    padding:9px 4px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;
+    font-family:inherit;transition:.15s;
+  }
+  .seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+
+  .row{display:flex;gap:10px;margin-bottom:10px}
+  .field{flex:1}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .field input{
+    width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:11px;padding:12px 12px;font-size:17px;font-weight:600;
+    font-family:inherit;outline:none;transition:.15s;
+  }
+  .field input:focus{border-color:var(--brand);background:var(--card)}
+
+  .unit{display:flex;gap:5px}
+  .unit button{
+    border:1.5px solid var(--line);background:var(--bg);color:var(--muted);
+    border-radius:10px;padding:0 13px;font-size:13px;font-weight:700;cursor:pointer;
+    font-family:inherit;min-width:52px;
+  }
+  .unit button.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 12px}
+  .chips button{
+    border:1px solid var(--line);background:var(--bg);color:var(--muted);
+    border-radius:20px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .chips button:active{background:var(--brand-soft);color:var(--brand);border-color:var(--brand)}
+
+  .area{
+    display:flex;justify-content:space-between;align-items:baseline;
+    background:var(--bg);border-radius:11px;padding:10px 12px;margin-bottom:12px;
+  }
+  .area small{color:var(--muted);font-size:12px;font-weight:600}
+  .area b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+  .area b i{font-style:normal;color:var(--muted);font-size:12px;font-weight:600;margin-left:3px}
+
+  .price label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;font-weight:600}
+  .price .box{position:relative}
+  .price .box::before{content:"฿";position:absolute;left:13px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-weight:700;font-size:16px}
+  .price input{
+    width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+    border-radius:11px;padding:14px 12px 14px 32px;font-size:23px;font-weight:800;
+    font-family:inherit;outline:none;
+  }
+  .price input:focus{border-color:var(--brand);background:var(--card)}
+  .card.src{border-color:var(--brand)}
+  .card.src .price input{border-color:var(--brand);background:var(--brand-soft)}
+  .srcflag{font-size:11px;color:var(--brand);font-weight:700;margin-top:6px;height:14px}
+
+  .mid{display:flex;align-items:center;gap:12px;margin:-4px 2px 10px;padding:0 4px}
+  .rate{flex:1}
+  .rate small{color:var(--muted);font-size:11.5px;font-weight:600;display:block}
+  .rate b{font-size:15px;font-variant-numeric:tabular-nums}
+  .swap{
+    border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+    width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:var(--shadow);
+  }
+  .swap:active{transform:rotate(180deg);transition:.2s}
+
+  .note{color:var(--muted);font-size:11.5px;text-align:center;margin-top:14px;line-height:1.6}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>เครื่องแปลง พื้นที่ · ราคา</h1>
+  <p>วงกลม ↔ สี่เหลี่ยม · นิ้ว ↔ มม · คิดราคาตามพื้นที่</p>
+</header>
+
+<!-- CARD A -->
+<div class="card src" id="cardA">
+  <div class="tag"><div class="dot a">A</div><b>ตัวตั้ง</b><span>ใส่ราคาที่รู้</span></div>
+  <div class="seg" data-shape="A">
+    <button data-s="circle" class="on">⬤ วงกลม</button>
+    <button data-s="rect">▭ สี่เหลี่ยม</button>
+  </div>
+
+  <div class="circleInputs" data-c="A">
+    <div class="chips" data-chips="A"></div>
+    <div class="row">
+      <div class="field"><label>เส้นผ่านศูนย์กลาง</label><input type="number" inputmode="decimal" data-d="A" placeholder="0"></div>
+      <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
+        <div class="unit" data-u="A"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rectInputs hidden" data-r="A">
+    <div class="row">
+      <div class="field"><label>กว้าง</label><input type="number" inputmode="decimal" data-w="A" placeholder="0"></div>
+      <div class="field"><label>ยาว</label><input type="number" inputmode="decimal" data-l="A" placeholder="0"></div>
+      <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
+        <div class="unit" data-ur="A"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="area"><small>พื้นที่</small><b><span data-area="A">0</span><i>cm²</i></b></div>
+
+  <div class="price">
+    <label>ราคา (บาท/ชิ้น)</label>
+    <div class="box"><input type="number" inputmode="decimal" data-p="A" placeholder="0.00"></div>
+    <div class="srcflag" data-flag="A">◆ กำลังใช้เป็นตัวตั้ง</div>
+  </div>
+</div>
+
+<!-- MIDDLE -->
+<div class="mid">
+  <button class="swap" id="swapBtn" title="สลับตัวตั้ง">⇅</button>
+  <div class="rate">
+    <small>เรทต่อพื้นที่</small>
+    <b><span id="rate">—</span> ฿/cm²</b>
+  </div>
+</div>
+
+<!-- CARD B -->
+<div class="card" id="cardB">
+  <div class="tag"><div class="dot b">B</div><b>ตัวเทียบ</b><span>ได้ราคาออกมา</span></div>
+  <div class="seg" data-shape="B">
+    <button data-s="circle" class="on">⬤ วงกลม</button>
+    <button data-s="rect">▭ สี่เหลี่ยม</button>
+  </div>
+
+  <div class="circleInputs" data-c="B">
+    <div class="chips" data-chips="B"></div>
+    <div class="row">
+      <div class="field"><label>เส้นผ่านศูนย์กลาง</label><input type="number" inputmode="decimal" data-d="B" placeholder="0"></div>
+      <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
+        <div class="unit" data-u="B"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rectInputs hidden" data-r="B">
+    <div class="row">
+      <div class="field"><label>กว้าง</label><input type="number" inputmode="decimal" data-w="B" placeholder="0"></div>
+      <div class="field"><label>ยาว</label><input type="number" inputmode="decimal" data-l="B" placeholder="0"></div>
+      <div class="field" style="flex:0 0 auto"><label>หน่วย</label>
+        <div class="unit" data-ur="B"><button data-un="in" class="on">นิ้ว</button><button data-un="mm">มม</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="area"><small>พื้นที่</small><b><span data-area="B">0</span><i>cm²</i></b></div>
+
+  <div class="price">
+    <label>ราคา (บาท/ชิ้น)</label>
+    <div class="box"><input type="number" inputmode="decimal" data-p="B" placeholder="0.00"></div>
+    <div class="srcflag" data-flag="B" style="color:var(--accent)"></div>
+  </div>
+</div>
+
+<p class="note">
+  คิดราคาจากอัตราส่วนพื้นที่ · เรท = ราคาตัวตั้ง ÷ พื้นที่ตัวตั้ง<br>
+  ข้อมูลอยู่ในเครื่องเท่านั้น ไม่ส่งออกที่ไหน · ใช้ออฟไลน์ได้
+</p>
+
+<script>
+const MM_PER_IN = 25.4;
+const state = {
+  A:{shape:'circle', unit:'in', unitR:'in', d:'', w:'', l:'', price:''},
+  B:{shape:'circle', unit:'in', unitR:'in', d:'', w:'', l:'', price:''},
+  src:'A'
+};
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const num = v => { const n=parseFloat(v); return isFinite(n)?n:0; };
+
+// area in cm²
+function areaCm2(side){
+  const s = state[side];
+  if(s.shape==='circle'){
+    const mm = num(s.d) * (s.unit==='in'?MM_PER_IN:1);
+    const r = mm/2;
+    return Math.PI*r*r/100; // mm²→cm²
+  } else {
+    const f = s.unitR==='in'?MM_PER_IN:1;
+    const w = num(s.w)*f, l = num(s.l)*f;
+    return w*l/100;
+  }
+}
+const fmt = (n,dp=1)=> n>=1000 ? n.toLocaleString('en-US',{maximumFractionDigits:dp})
+                                : n.toLocaleString('en-US',{maximumFractionDigits:dp});
+const fmtPrice = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function recalc(){
+  const aA = areaCm2('A'), aB = areaCm2('B');
+  $('[data-area="A"]').textContent = fmt(aA,1);
+  $('[data-area="B"]').textContent = fmt(aB,1);
+
+  const src = state.src, dst = src==='A'?'B':'A';
+  const srcArea = src==='A'?aA:aB, dstArea = dst==='A'?aA:aB;
+  const srcPrice = num(state[src].price);
+
+  let rate = 0;
+  if(srcArea>0 && srcPrice>0){
+    rate = srcPrice/srcArea;
+    $('#rate').textContent = rate.toLocaleString('en-US',{maximumFractionDigits:4});
+  } else {
+    $('#rate').textContent = '—';
+  }
+
+  // compute destination price
+  const dstInput = $(`[data-p="${dst}"]`);
+  if(rate>0 && dstArea>0){
+    const p = rate*dstArea;
+    state[dst].price = String(p);
+    dstInput.value = fmtPrice(p);
+  } else if(srcPrice<=0){
+    dstInput.value='';
+    state[dst].price='';
+  }
+
+  // flags + highlight
+  ['A','B'].forEach(k=>{
+    const card = $('#card'+k), flag = $(`[data-flag="${k}"]`);
+    if(k===src){ card.classList.add('src'); flag.textContent='◆ กำลังใช้เป็นตัวตั้ง'; }
+    else { card.classList.remove('src'); flag.textContent='= ราคาที่คำนวณได้'; }
+  });
+}
+
+// preset disc sizes (inch)
+const PRESETS = [4,5,6,7];
+['A','B'].forEach(side=>{
+  const wrap = $(`[data-chips="${side}"]`);
+  PRESETS.forEach(p=>{
+    const b=document.createElement('button');
+    b.textContent = p+'"';
+    b.onclick=()=>{ state[side].unit='in'; state[side].d=String(p);
+      $(`[data-d="${side}"]`).value=p;
+      $$(`[data-u="${side}"] button`).forEach(x=>x.classList.toggle('on',x.dataset.un==='in'));
+      recalc();
+    };
+    wrap.appendChild(b);
+  });
+});
+
+// shape toggle
+$$('.seg').forEach(seg=>{
+  const side = seg.dataset.shape;
+  $$('button',seg).forEach(btn=>btn.onclick=()=>{
+    $$('button',seg).forEach(x=>x.classList.remove('on')); btn.classList.add('on');
+    state[side].shape = btn.dataset.s;
+    $(`[data-c="${side}"]`).classList.toggle('hidden', btn.dataset.s!=='circle');
+    $(`[data-r="${side}"]`).classList.toggle('hidden', btn.dataset.s!=='rect');
+    recalc();
+  });
+});
+
+// unit toggles (circle)
+$$('[data-u]').forEach(u=>{
+  const side=u.dataset.u;
+  $$('button',u).forEach(b=>b.onclick=()=>{
+    $$('button',u).forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    state[side].unit=b.dataset.un; recalc();
+  });
+});
+// unit toggles (rect)
+$$('[data-ur]').forEach(u=>{
+  const side=u.dataset.ur;
+  $$('button',u).forEach(b=>b.onclick=()=>{
+    $$('button',u).forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    state[side].unitR=b.dataset.un; recalc();
+  });
+});
+
+// dimension inputs
+[['d','d'],['w','w'],['l','l']].forEach(([attr,key])=>{
+  $$(`[data-${attr}]`).forEach(inp=>{
+    const side=inp.dataset[attr];
+    inp.addEventListener('input',()=>{ state[side][key]=inp.value; recalc(); });
+  });
+});
+
+// price inputs — typing sets that card as source
+['A','B'].forEach(side=>{
+  const inp=$(`[data-p="${side}"]`);
+  inp.addEventListener('input',()=>{ state.src=side; state[side].price=inp.value; recalc(); });
+});
+
+// swap source
+$('#swapBtn').onclick=()=>{ state.src = state.src==='A'?'B':'A'; recalc(); };
+
+recalc();
+</script>
+</body>
+</html>
