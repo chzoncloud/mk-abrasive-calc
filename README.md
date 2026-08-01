@@ -1,3 +1,5 @@
+<p align="center"><img src="icon.png" alt="MKIS Converter" width="200"></p>
+
 # MK Converter — พื้นที่ · ราคา
 
 เครื่องแปลงเร็วสำหรับงานวัสดุขัด — คิดราคาตามอัตราส่วน **พื้นที่**
